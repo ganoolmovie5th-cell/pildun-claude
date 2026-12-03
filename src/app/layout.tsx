@@ -26,6 +26,12 @@ export const metadata: Metadata = {
     description: 'Hasil, klasemen, bracket, dan statistik lengkap Piala Dunia FIFA 2026.',
     type: 'website',
     locale: 'id_ID',
+    siteName: 'Piala Dunia 2026',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Piala Dunia 2026 - Hasil Terlengkap',
+    description: 'Hasil, klasemen, bracket, dan statistik lengkap Piala Dunia FIFA 2026.',
   },
 };
 

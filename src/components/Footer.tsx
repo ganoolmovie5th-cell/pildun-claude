@@ -28,6 +28,7 @@ export default function Footer() {
               <Link href="/teams" className="text-text-muted hover:text-text">48 Tim</Link>
               <Link href="/stats" className="text-text-muted hover:text-text">Top Skor</Link>
               <Link href="/stadion" className="text-text-muted hover:text-text">Stadion</Link>
+              <Link href="/privasi" className="text-text-muted hover:text-text">Kebijakan Privasi</Link>
             </div>
           </div>
         </div>

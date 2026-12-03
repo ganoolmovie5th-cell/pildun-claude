@@ -7,7 +7,7 @@ const BASE = 'https://www.piala-dunia.web.id';
 // build. Google discounts a lastmod that always moves, and the field is
 // optional, so omitting it beats publishing a timestamp that is never true.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ['', '/matches', '/groups', '/bracket', '/teams', '/compare', '/stats', '/road', '/timeline', '/prediksi', '/stadion'].map((p) => ({
+  const staticRoutes = ['', '/matches', '/groups', '/bracket', '/teams', '/compare', '/stats', '/road', '/timeline', '/prediksi', '/stadion', '/privasi'].map((p) => ({
     url: `${BASE}${p}`,
     changeFrequency: 'daily' as const,
     priority: p === '' ? 1 : 0.8,
