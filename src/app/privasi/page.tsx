@@ -36,6 +36,10 @@ export default function PrivasiPage() {
           <p>Tema tampilan dan pilihan prediksi disimpan di browser (localStorage) dan tidak dikirim ke server kami.</p>
         </section>
         <section>
+          <h2 className="font-display font-bold text-lg uppercase text-text mb-2">Layanan pihak ketiga lain</h2>
+          <p>Gambar latar beranda dimuat dari picsum.photos, dan lambang tim dari crests.football-data.org. Saat itu browser kamu meminta file dari server mereka, sehingga alamat IP kamu terlihat oleh layanan tersebut.</p>
+        </section>
+        <section>
           <h2 className="font-display font-bold text-lg uppercase text-text mb-2">Kontak</h2>
           <p>
             Pertanyaan tentang privasi bisa dikirim ke{' '}
