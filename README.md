@@ -67,3 +67,11 @@ Auto-refresh via GitHub Actions (tiap 3 jam). Setup secret `FOOTBALL_DATA_TOKEN`
 ## License
 
 MIT
+
+## QA
+
+```bash
+./node_modules/.bin/tsc --noEmit
+npm run lint
+npm run build
+```
