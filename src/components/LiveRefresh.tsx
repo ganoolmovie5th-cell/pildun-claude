@@ -21,7 +21,7 @@ export default function LiveRefresh({ intervalMs = 60000 }: { intervalMs?: numbe
   return (
     <span className="inline-flex items-center gap-2 text-xs text-text-dim">
       <span className="w-2 h-2 rounded-full bg-pitch animate-pulse" />
-      Auto-refresh {'\u00b7'} {time} WIB
+      Auto-refresh {'\u00b7'} <span suppressHydrationWarning>{time}</span> WIB
     </span>
   );
 }
