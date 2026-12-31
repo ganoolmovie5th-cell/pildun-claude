@@ -311,11 +311,13 @@ export function getRecentResults(limit = 6): Match[] {
 
 export function getChampion(): Team | undefined {
   const final = matches.find((m) => m.stage === 'final');
-  if (!final || final.homeScore === null || final.awayScore === null) return undefined;
+  // Hanya final yang sudah selesai dan tidak imbang (skor sementara / adu penalti tidak menobatkan juara).
+  if (!final || final.status !== 'finished' || final.homeScore === null || final.awayScore === null) return undefined;
+  if (final.homeScore === final.awayScore) return undefined;
   const winnerCode = final.homeScore > final.awayScore ? final.home : final.away;
   return getTeamByCode(winnerCode);
 }
 
 export function formatDateShort(dateStr: string): string {
-  return new Date(dateStr).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
+  return new Date(dateStr).toLocaleDateString('id-ID', { timeZone: 'UTC', day: 'numeric', month: 'short' });
 }

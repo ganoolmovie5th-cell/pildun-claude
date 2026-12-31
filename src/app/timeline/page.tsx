@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import { matches } from '@/lib/data';
 import MatchCard from '@/components/MatchCard';
+import { kickoffDate } from '@/lib/time';
 
 export const metadata: Metadata = {
   title: 'Timeline Turnamen',
@@ -10,8 +11,9 @@ export const metadata: Metadata = {
 export default function TimelinePage() {
   const byDate = new Map<string, typeof matches>();
   for (const m of [...matches].sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time))) {
-    if (!byDate.has(m.date)) byDate.set(m.date, []);
-    byDate.get(m.date)!.push(m);
+    const day = kickoffDate(m.date, m.time); // hari WIB, sama dengan jam yang tampil di kartu
+    if (!byDate.has(day)) byDate.set(day, []);
+    byDate.get(day)!.push(m);
   }
 
   return (
@@ -27,7 +29,7 @@ export default function TimelinePage() {
             <div className="flex items-center gap-3 mb-4 sticky top-16 bg-bg/90 backdrop-blur-md py-2 z-10">
               <span className="w-1 h-6 accent-bar rounded-full" />
               <h2 className="font-display font-bold text-lg uppercase">
-                {new Date(date).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
+                {new Date(date).toLocaleDateString('id-ID', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
               </h2>
               <span className="text-xs text-text-dim tnum">{list.length} match</span>
             </div>

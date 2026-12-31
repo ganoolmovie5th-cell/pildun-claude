@@ -17,3 +17,10 @@ export function formatTime(date: string, time: string, key: TZKey = 'WIB'): stri
     minute: '2-digit',
   });
 }
+
+// Tanggal (YYYY-MM-DD) kickoff di zona pilihan. Data menyimpan tanggal+jam UTC, jadi pertandingan
+// 19:00 UTC jatuh di hari berikutnya untuk WIB. Pakai ini untuk label tanggal dan pengelompokan.
+export function kickoffDate(date: string, time: string, key: TZKey = 'WIB'): string {
+  const z = TIME_ZONES[key];
+  return new Date(`${date}T${time}:00Z`).toLocaleDateString('en-CA', z.tz ? { timeZone: z.tz } : {});
+}

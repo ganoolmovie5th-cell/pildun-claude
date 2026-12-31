@@ -37,7 +37,7 @@ export default async function MatchDetailPage({ params }: { params: Promise<{ id
   const scheduled = match.status === 'scheduled';
   const kickoffISO = `${match.date}T${match.time}:00Z`;
   const dateFull = new Date(kickoffISO).toLocaleDateString('id-ID', {
-    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+    timeZone: 'Asia/Jakarta', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
   });
 
   const h2h = matches.filter((m) =>

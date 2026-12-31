@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Match, getTeamByCode, STAGE_LABELS, formatDateShort } from '@/lib/data';
-import { formatTime, TIME_ZONES, TZKey } from '@/lib/time';
+import { formatTime, kickoffDate, TIME_ZONES, TZKey } from '@/lib/time';
 import Crest from './Crest';
 
 export default function MatchCard({ match, tz = 'WIB' }: { match: Match; tz?: TZKey }) {
@@ -20,7 +20,7 @@ export default function MatchCard({ match, tz = 'WIB' }: { match: Match; tz?: TZ
           <span className="text-[11px] uppercase tracking-wide text-text-dim font-semibold">
             {STAGE_LABELS[match.stage]}{match.group ? ` \u00b7 Grup ${match.group}` : ''}
           </span>
-          <span className="text-[11px] text-text-dim tnum">{formatDateShort(match.date)}</span>
+          <span className="text-[11px] text-text-dim tnum">{formatDateShort(kickoffDate(match.date, match.time, tz))}</span>
         </div>
 
         <div className="px-4 py-3">

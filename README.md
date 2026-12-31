@@ -71,7 +71,10 @@ MIT
 ## QA
 
 ```bash
+npm test
 ./node_modules/.bin/tsc --noEmit
 npm run lint
 npm run build
 ```
+
+Tes (vitest): integritas data, klasemen, juara (hanya final `finished` dan tidak imbang), zona waktu. Data kickoff disimpan dalam UTC, jadi tanggal di UI memakai `kickoffDate()` agar sama dengan jam WIB yang tampil. `src/lib/data.ts` dihasilkan `scripts/fetch-data.mjs`: ubah helper di skrip itu, bukan di `data.ts`.

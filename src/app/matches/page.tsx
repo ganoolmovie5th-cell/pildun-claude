@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import { matches } from '@/lib/data';
-import { TIME_ZONES, TZKey } from '@/lib/time';
+import { TIME_ZONES, TZKey, kickoffDate } from '@/lib/time';
 import MatchCard from '@/components/MatchCard';
 
 const STAGE_FILTERS: { value: string; label: string }[] = [
@@ -21,15 +21,15 @@ export default function MatchesPage() {
   const [date, setDate] = useState<string>('');
   const [tz, setTz] = useState<TZKey>('WIB');
 
-  const dates = useMemo(() => [...new Set(matches.map((m) => m.date))].sort(), []);
+  const dates = useMemo(() => [...new Set(matches.map((m) => kickoffDate(m.date, m.time, tz)))].sort(), [tz]);
 
   const filtered = useMemo(() => {
     let list = matches;
     if (stage === 'live') list = list.filter((m) => m.status === 'live');
     else if (stage) list = list.filter((m) => m.stage === stage);
-    if (date) list = list.filter((m) => m.date === date);
+    if (date) list = list.filter((m) => kickoffDate(m.date, m.time, tz) === date);
     return [...list].sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
-  }, [stage, date]);
+  }, [stage, date, tz]);
 
   return (
     <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -61,14 +61,14 @@ export default function MatchesPage() {
           <option value="">Semua Tanggal</option>
           {dates.map((d) => (
             <option key={d} value={d}>
-              {new Date(d).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })}
+              {new Date(d).toLocaleDateString('id-ID', { timeZone: 'UTC', day: 'numeric', month: 'short' })}
             </option>
           ))}
         </select>
 
         <select
           value={tz}
-          onChange={(e) => setTz(e.target.value as TZKey)}
+          onChange={(e) => { setTz(e.target.value as TZKey); setDate(''); }}
           className="card rounded-md px-3 py-1.5 text-sm text-text-muted focus:outline-none focus:ring-2 focus:ring-accent/40"
           aria-label="Zona waktu"
         >
