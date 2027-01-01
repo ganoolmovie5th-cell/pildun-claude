@@ -52,6 +52,7 @@ export default async function MatchDetailPage({ params }: { params: Promise<{ id
       </Link>
 
       <div className="card rounded-lg overflow-hidden">
+        <h1 className="sr-only">{home.name} vs {away.name}</h1>
         <div className="flex items-center justify-center gap-2 px-4 py-2 border-b border-line bg-bg-elevated">
           <span className="text-xs uppercase tracking-wide text-text-dim font-semibold">
             {STAGE_LABELS[match.stage]}{match.group ? ` \u00b7 Grup ${match.group}` : ''}
